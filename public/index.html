@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager — Retro-Future Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-frame">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">CONSTELLATION</span>
+        <span class="hud-value" id="hud-constellation">ARIES (1/12)</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span class="hud-value" id="hud-timer">30.0s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="hud-score">0</span>
+      </div>
+    </header>
+
+    <div class="stage-container">
+      <canvas id="game-canvas" width="900" height="600"></canvas>
+
+      <!-- START SCREEN -->
+      <section id="start-screen" class="overlay active" aria-label="Start Screen">
+        <div class="overlay-card">
+          <h1 class="arcade-title">VOYAGER</h1>
+          <div class="narrative">
+            <p>Astronaut 311-C,</p>
+            <p>As humanity's best pilot, you have been selected for a crucial, top-secret mission: to find extraterrestrial life.</p>
+            <p>To do this, you must pilot your spacecraft between the stars of the 12 Zodiac constellations, as they appear. With each new constellation, you will have less time to connect the points. You must connect all of the constellations within the time limit to discover our intergalactic friends.</p>
+            <p>Use your arrow keys to move the spacecraft. Press SHIFT to speed up and Z to slow down.</p>
+            <p>Good luck, and bon voyage!</p>
+          </div>
+          <button id="start-btn" class="arcade-btn" type="button">LAUNCH MISSION [ENTER]</button>
+        </div>
+      </section>
+
+      <!-- FAIL SCREEN -->
+      <section id="fail-screen" class="overlay" aria-label="Fail Screen">
+        <div class="overlay-card fail-card">
+          <h2 class="arcade-title fail-title">MISSION FAILED</h2>
+          <div class="narrative">
+            <p>You have failed your mission, Astronaut 311-C. Humanity remains alone among the stars. Unless you choose to try again...</p>
+          </div>
+          <button id="retry-btn" class="arcade-btn" type="button">TRY AGAIN [ENTER]</button>
+        </div>
+      </section>
+
+      <!-- WIN SCREEN -->
+      <section id="win-screen" class="overlay" aria-label="Mission Success Screen">
+        <div class="overlay-card win-card">
+          <h2 class="arcade-title win-title">FIRST CONTACT!</h2>
+          <div class="alien-art" aria-label="Zarg 966-Z from Zargaborg">
+            <svg viewBox="0 0 180 150" width="140" height="116" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="zargGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#39ff14" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="78" r="68" fill="url(#zargGlow)"/>
+              <line x1="65" y1="36" x2="50" y2="12" stroke="#39ff14" stroke-width="4" stroke-linecap="round"/>
+              <line x1="115" y1="36" x2="130" y2="12" stroke="#39ff14" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="12" r="6" fill="#00f3ff"/>
+              <circle cx="130" cy="12" r="6" fill="#ff00e5"/>
+              <ellipse cx="90" cy="72" rx="46" ry="42" fill="#22c55e" stroke="#86efac" stroke-width="3"/>
+              <ellipse cx="90" cy="126" rx="34" ry="18" fill="#15803d" stroke="#86efac" stroke-width="2.5"/>
+              <circle cx="68" cy="64" r="11" fill="#050816"/>
+              <circle cx="90" cy="52" r="9" fill="#050816"/>
+              <circle cx="112" cy="64" r="11" fill="#050816"/>
+              <circle cx="70" cy="62" r="3.5" fill="#00f3ff"/>
+              <circle cx="91" cy="50" r="3" fill="#ff00e5"/>
+              <circle cx="114" cy="62" r="3.5" fill="#00f3ff"/>
+              <path d="M 68 88 Q 90 105 112 88" fill="none" stroke="#050816" stroke-width="4" stroke-linecap="round"/>
+              <rect x="82" y="94" width="6" height="6" fill="#ffffff" rx="1"/>
+              <rect x="92" y="94" width="6" height="6" fill="#ffffff" rx="1"/>
+            </svg>
+          </div>
+          <div class="narrative">
+            <p>Hello, traveler. I am Zarg 966-Z. Welcome to Zargaborg!</p>
+            <p>I just pumped some fresh oxygen into my biosphere! So come on in, kick your boots off, and tell me all about your travels.</p>
+          </div>
+          <p class="final-score-line">FINAL SCORE: <span id="win-score-value">0</span></p>
+          <button id="to-leaderboard-btn" class="arcade-btn" type="button">RECORD SCORE [ENTER]</button>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD SCREEN -->
+      <section id="leaderboard-screen" class="overlay" aria-label="Leaderboard Screen">
+        <div class="overlay-card leaderboard-card">
+          <h2 class="arcade-title">GALACTIC LEADERBOARD</h2>
+          <p class="final-score-line">YOUR SCORE: <span id="lb-score-value">0</span></p>
+
+          <form id="score-form" class="score-form">
+            <label for="initials-input">INITIALS (3 CHARS):</label>
+            <div class="form-row">
+              <input
+                id="initials-input"
+                type="text"
+                maxlength="3"
+                minlength="3"
+                pattern="[A-Za-z0-9]{3}"
+                placeholder="ACE"
+                autocomplete="off"
+                required
+              />
+              <button id="submit-score-btn" class="arcade-btn small-btn" type="submit">SUBMIT</button>
+            </div>
+            <p id="lb-status" class="lb-status" aria-live="polite"></p>
+          </form>
+
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>RANK</th>
+                  <th>PILOT</th>
+                  <th>SCORE</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+
+          <button id="play-again-btn" class="arcade-btn" type="button">PLAY AGAIN [ENTER]</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="leaderboard.js"></script>
+</body>
+</html>

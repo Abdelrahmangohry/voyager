@@ -1,0 +1,8 @@
+.venv/
+.agents/
+__pycache__/
+*.pyc
+.git
+.gitignore
+summary_task1.md
+*.md
