@@ -1,5 +1,7 @@
 # Voyager — Retro-Future Arcade Game
 
+[![CI](https://github.com/Abdelrahmangohry/voyager/actions/workflows/ci.yml/badge.svg)](https://github.com/Abdelrahmangohry/voyager/actions/workflows/ci.yml)
+
 **Voyager** is a retro-future arcade space exploration game where players pilot a craft as Astronaut 311-C to connect stars in all 12 Zodiac constellations within a shrinking time limit—earning a place on a persistent global leaderboard backed by Cloud Firestore.
 
 ## Highlights & Architecture
